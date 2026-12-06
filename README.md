@@ -1,34 +1,24 @@
-# El Mozart · análisis local de NOX
+# El Mozart · Sponsor Detector
 
-**Estado al 4 de noviembre de 2026: prototipo local funcional con modelo
-experimental; evaluación independiente y entrega final pendientes.**
+**Visión artificial aplicada al análisis de patrocinadores en vídeos de pádel.**
 
-El objetivo del proyecto es medir la exposición visual de patrocinadores en vídeos
-de pádel. Se priorizan ropa y palas, con soportes estáticos en una sección separada.
-La primera marca acordada es NOX; el lote actual trabaja la palabra `nox_texto`.
+![Python](https://img.shields.io/badge/Python-005B73?style=for-the-badge&logo=python&logoColor=white) ![YOLO](https://img.shields.io/badge/YOLO-BA0065?style=for-the-badge) ![Ultralytics](https://img.shields.io/badge/Ultralytics-BA0065?style=for-the-badge) ![FastAPI](https://img.shields.io/badge/FastAPI-005B73?style=for-the-badge&logo=fastapi&logoColor=white) ![PyAV](https://img.shields.io/badge/PyAV-005B73?style=for-the-badge) ![FFmpeg](https://img.shields.io/badge/FFmpeg-005B73?style=for-the-badge&logo=ffmpeg&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-005B73?style=for-the-badge&logo=sqlite&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-BA0065?style=for-the-badge&logo=githubactions&logoColor=white)
 
-Lo implementado permite obtener propuestas de logos en imágenes y vídeos, subir
-un archivo desde el navegador, consultar el estado del análisis, reproducir el
-vídeo anotado y descargar CSV e informe JSON. **Todavía no calcula exposición en
-segundos ni porcentajes.** Las propuestas no equivalen a detecciones revisadas,
-y la confianza del modelo no representa precisión demostrada.
+> **Estado documentado (4 de noviembre de 2026):** prototipo local funcional con modelo experimental. Nuevo entrenamiento, evaluación independiente y entrega final pendientes.
 
-## Qué está hecho y qué queda pendiente
+## Sobre el proyecto
 
-| Bloque | Estado y alcance demostrado |
-| --- | --- |
-| Datos reales | Lote de 23 imágenes y 21 cajas de `nox_texto`: 19 imágenes de train, 3 de val y 1 de test. Anotaciones aprobadas, manifiesto, hashes y carga de las particiones comprobada. Permisos de reutilización e independencia suficiente pendientes. |
-| Diagnóstico sintético | Generador reproducible separado del lote real: 200 imágenes y 134 cajas de referencia. Sirve para diagnóstico técnico; no demuestra fiabilidad sobre vídeos reales ni se utiliza en T05/T10. |
-| Entrenamiento T05 | Cuaderno y verificador preparados: permisos, GPU, hash del ZIP, configuración acordada, comprobación de checkpoints y controles contra reintentos accidentales. La nueva ejecución real acordada sigue pendiente. |
-| Evaluación T10 | Evaluador e informe preparados: integridad de artefactos, separación de datos, umbral fijado antes del entrenamiento y revisión manual de TP, FP, FN y ambigüedades. Falta ejecutar y revisar el nuevo modelo. |
-| Imágenes y vídeo | Inferencia con cajas, nombre y confianza; lectura progresiva de vídeo con timestamps de origen y exportaciones coherentes. Existe una ejecución real documentada con el modelo histórico experimental. |
-| Aplicación Mozart | Interfaz local, API FastAPI, un análisis simultáneo, consulta de estado, reproducción, descargas e historial SQLite conservado tras reiniciar. |
-| Repositorio | Todo el trabajo versionado consolidado en `dev` y `main`; instalación y CI incluidas. Las ramas integradas se retiraron conservando las carpetas y artefactos locales. |
-| Validación del software | 137 pruebas aprobadas sin omisiones y `pip check` correcto, tanto localmente como en CI de ambas ramas para la versión consolidada. |
+El Mozart explora cómo utilizar la detección de objetos para medir la exposición visual de patrocinadores deportivos. El primer caso de estudio es la marca NOX, concretamente la clase `nox_texto`.
 
-No se declara completo el nivel esencial: el nuevo entrenamiento, la evaluación
-real y la revisión humana siguen pendientes. Los ensayos históricos y la demo
-local aportan evidencia de ejecución, sin acreditar calidad aceptada del detector.
+La aplicación permite cargar un vídeo local, analizarlo mediante YOLO, visualizar las propuestas de detección y exportar los resultados. El objetivo futuro es medir la duración y el porcentaje de exposición por tipo de soporte; esas métricas todavía no están implementadas.
+
+**Qué puedes ver en la demo:**
+
+- Subida de vídeo desde el navegador y seguimiento del estado del análisis.
+- Reproducción del MP4 anotado con propuestas de detección y exportación CSV/JSON.
+- Historial de trabajos persistente en SQLite.
+
+[Arquitectura](#arquitectura-y-estructura) · [Instalación](#instalación-y-aplicación-local) · [Demo](#demo-en-vivo-y-archivos-necesarios) · [Pruebas](#herramientas-y-pruebas) · [Limitaciones](#pendientes-y-límites-de-la-entrega)
 
 ## Evidencia de funcionamiento real
 
@@ -51,6 +41,23 @@ con el tiempo de la aplicación indicado arriba.
 
 [Registro de validación de Mozart](docs/local-app-validation-2026-11-03.json) ·
 [Registro del procesamiento de vídeo](docs/video-predictions-validation-2026-11-03.json)
+
+## Qué está hecho y qué queda pendiente
+
+| Bloque | Estado y alcance demostrado |
+| --- | --- |
+| Datos reales | Lote de 23 imágenes y 21 cajas de `nox_texto`: 19 imágenes de train, 3 de val y 1 de test. Anotaciones aprobadas, manifiesto, hashes y carga de las particiones comprobada. Permisos de reutilización e independencia suficiente pendientes. |
+| Diagnóstico sintético | Generador reproducible separado del lote real: 200 imágenes y 134 cajas de referencia. Sirve para diagnóstico técnico; no demuestra fiabilidad sobre vídeos reales ni se utiliza en T05/T10. |
+| Entrenamiento T05 | Cuaderno y verificador preparados: permisos, GPU, hash del ZIP, configuración acordada, comprobación de checkpoints y controles contra reintentos accidentales. La nueva ejecución real acordada sigue pendiente. |
+| Evaluación T10 | Evaluador e informe preparados: integridad de artefactos, separación de datos, umbral fijado antes del entrenamiento y revisión manual de TP, FP, FN y ambigüedades. Falta ejecutar y revisar el nuevo modelo. |
+| Imágenes y vídeo | Inferencia con cajas, nombre y confianza; lectura progresiva de vídeo con timestamps de origen y exportaciones coherentes. Existe una ejecución real documentada con el modelo histórico experimental. |
+| Aplicación Mozart | Interfaz local, API FastAPI, un análisis simultáneo, consulta de estado, reproducción, descargas e historial SQLite conservado tras reiniciar. |
+| Repositorio | Todo el trabajo versionado consolidado en `dev` y `main`; instalación y CI incluidas. Las ramas integradas se retiraron conservando las carpetas y artefactos locales. |
+| Validación del software | 137 pruebas aprobadas sin omisiones y `pip check` correcto, tanto localmente como en CI de ambas ramas para la versión consolidada. |
+
+No se declara completo el nivel esencial: el nuevo entrenamiento, la evaluación
+real y la revisión humana siguen pendientes. Los ensayos históricos y la demo
+local aportan evidencia de ejecución, sin acreditar calidad aceptada del detector.
 
 ## Arquitectura y estructura
 
@@ -86,8 +93,8 @@ flowchart LR
 Requiere Python 3.11, Git y FFmpeg/FFprobe en PATH. Desde PowerShell:
 
 ```powershell
-git clone https://github.com/fer-trk/project-ai-computer-vision-objects.git
-cd project-ai-computer-vision-objects
+git clone https://github.com/fer-trk/el-mozart-sponsor-detector.git
+cd el-mozart-sponsor-detector
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install -r requirements-app.txt
@@ -158,10 +165,10 @@ La suite completa, incluida la aplicación, utiliza `requirements-app.txt`:
 .\.venv\Scripts\python.exe -m pip check
 ```
 
-La consolidación [d321563](https://github.com/fer-trk/project-ai-computer-vision-objects/commit/d32156333cab780f8ae9802b8672d7cf2e5caa78)
+La consolidación [d321563](https://github.com/fer-trk/el-mozart-sponsor-detector/commit/d32156333cab780f8ae9802b8672d7cf2e5caa78)
 pasó **137 pruebas sin omisiones** y `pip check` localmente y en
-[CI de dev](https://github.com/fer-trk/project-ai-computer-vision-objects/actions/runs/41873737797)
-y [CI de main](https://github.com/fer-trk/project-ai-computer-vision-objects/actions/runs/41873750122).
+[CI de dev](https://github.com/fer-trk/el-mozart-sponsor-detector/actions/runs/41873737797)
+y [CI de main](https://github.com/fer-trk/el-mozart-sponsor-detector/actions/runs/41873750122).
 Los cinco cuadernos y sus 33 celdas de código se comprobaron sintácticamente y
 no contienen salidas guardadas. Los recuentos de pruebas de los registros del
 3 de noviembre son históricos; no sustituyen el resultado de la suite integrada.
