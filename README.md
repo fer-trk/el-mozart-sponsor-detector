@@ -1,3 +1,5 @@
+<img src="./el_mozart_detector_de_patrocinio.png" alt="El Mozart · Sponsor Detector. Ilustración de una pala de pádel enmarcada por un recuadro de detección, con pinceladas en azul petróleo y magenta." width="100%">
+
 # El Mozart · Sponsor Detector
 
 **Visión artificial aplicada al análisis de patrocinadores en vídeos de pádel.**
